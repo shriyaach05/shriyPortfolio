@@ -1,0 +1,35 @@
+export interface HeroProps {
+  name: string;
+  role: string;
+  tagline: string;
+}
+
+export interface AboutData {
+  heading: string;
+  paragraphs: string[];
+  highlights: { label: string; value: string }[];
+}
+
+export interface SkillCategoryData {
+  category: string;
+  skills: string[];
+}
+
+export interface SkillCategoryProps {
+  category: string;
+  skills: string[];
+}
+
+export interface Project {
+  title: string;
+  description: string;
+  tech: string[];
+  githubUrl: string;
+  liveUrl?: string;
+}
+
+export interface ContactFormData {
+  name: string;
+  email: string;
+  message: string;
+}

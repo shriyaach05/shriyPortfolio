@@ -44,3 +44,6 @@ a {
   background: var(--accent);
 }
 
+section[id] {
+  scroll-margin-top: 60px;
+}

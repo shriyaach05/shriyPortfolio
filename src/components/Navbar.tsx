@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Navbar.css";
 
 interface NavLink {
@@ -13,10 +13,34 @@ const links: NavLink[] = [
   { label: "Contact", href: "#contact" },
 ];
 
+const sectionIds = ["home", "about", "skills", "projects", "contact"];
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <nav className="navbar">
@@ -36,7 +60,11 @@ function Navbar() {
       <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
         {links.map((link) => (
           <li key={link.href}>
-            <a href={link.href} onClick={closeMenu}>
+            <a
+              href={link.href}
+              onClick={closeMenu}
+              className={activeSection === link.href ? "active" : ""}
+            >
               {link.label}
             </a>
           </li>

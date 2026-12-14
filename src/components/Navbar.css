@@ -32,6 +32,10 @@
   color: var(--accent-hover);
 }
 
+.nav-links a.active {
+  color: var(--accent);
+}
+
 .menu-toggle {
   display: none;
   background: none;

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Navbar.css";
 
 interface NavLink {
@@ -13,15 +14,31 @@ const links: NavLink[] = [
 ];
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <nav className="navbar">
-      <a href="#" className="logo">
-        s   h   r   i   y   a
+      <a href="#" className="logo" onClick={closeMenu}>
+        shriya.dev
       </a>
-      <ul className="nav-links">
+
+      <button
+        className="menu-toggle"
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label="Toggle menu"
+        aria-expanded={menuOpen}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
         {links.map((link) => (
           <li key={link.href}>
-            <a href={link.href}>{link.label}</a>
+            <a href={link.href} onClick={closeMenu}>
+              {link.label}
+            </a>
           </li>
         ))}
       </ul>

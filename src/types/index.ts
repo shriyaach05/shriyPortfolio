@@ -33,3 +33,8 @@ export interface ContactFormData {
   email: string;
   message: string;
 }
+
+export interface SocialLink {
+  label: string;
+  href: string;
+}

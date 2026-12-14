@@ -24,7 +24,6 @@
 .project-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
-  transition: 0.5s;
 }
 
 .project-title {
@@ -67,3 +66,5 @@
 .project-links a:hover {
   color: var(--accent-hover);
 }
+
+.projects-grid > div { display: flex; }

@@ -1,5 +1,6 @@
 import "./Projects.css";
 import ProjectCard from "./ProjectCard";
+import Reveal from "./Reveal";
 import { projects } from "../data/projects";
 
 function Projects() {
@@ -8,9 +9,11 @@ function Projects() {
       <h2 className="section-title">Projects</h2>
 
       <div className="projects-grid">
-        {projects.map((project) => (
-          <ProjectCard key={project.title} {...project} />
-        ))}
+      {projects.map((project, index) => (
+        <Reveal key={project.title} delay={index * 150}>
+          <ProjectCard {...project} />
+        </Reveal>
+      ))}
       </div>
     </section>
   );

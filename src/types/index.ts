@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export interface HeroProps {
   name: string;
   role: string;
@@ -37,4 +39,9 @@ export interface ContactFormData {
 export interface SocialLink {
   label: string;
   href: string;
+}
+
+export interface RevealProps {
+  children: ReactNode;
+  delay?: number;
 }

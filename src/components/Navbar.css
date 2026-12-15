@@ -9,6 +9,8 @@
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   z-index: 10;
+  /* in .navbar, replace the background line with: */
+  background: var(--nav-bg);
 }
 
 .logo {
@@ -71,3 +73,7 @@
     padding: 1rem 2rem;
   }
 }
+
+  .nav-links li:last-child {
+    padding: 0.5rem 2rem 1rem;
+  }

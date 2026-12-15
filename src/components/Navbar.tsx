@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Navbar.css";
+import ThemeToggle from "./ThemeToggle";
 
 interface NavLink {
   label: string;
@@ -49,6 +50,7 @@ function Navbar() {
       </a>
 
       <button
+        type="button"
         className="menu-toggle"
         onClick={() => setMenuOpen((prev) => !prev)}
         aria-label="Toggle menu"
@@ -69,6 +71,9 @@ function Navbar() {
             </a>
           </li>
         ))}
+        <li>
+          <ThemeToggle />
+        </li>
       </ul>
     </nav>
   );

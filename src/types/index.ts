@@ -45,3 +45,10 @@ export interface RevealProps {
   children: ReactNode;
   delay?: number;
 }
+
+export type Theme = "dark" | "light";
+
+export interface ThemeContextValue {
+  theme: Theme;
+  toggleTheme: () => void;
+}
